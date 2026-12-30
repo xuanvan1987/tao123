@@ -1,11 +1,12 @@
 # Study League - APK
 
-Cách làm trên GitHub:
-1. Đưa toàn bộ file trong thư mục này lên repo (giữ nguyên thư mục `.github`).
-2. Vào tab **Actions** > **Build APK** > **Run workflow**.
-3. Khi xong, tải **StudyLeague-debug-apk** trong phần Artifacts, giải nén để lấy `app-debug.apk`.
+Đưa toàn bộ file này lên repo GitHub (giữ thư mục .github), rồi vào Actions > Build APK > Run workflow.
 
-Plugin dùng trong app:
-- `@capacitor-community/text-to-speech` (đọc to bằng giọng máy).
-- `@capacitor-community/speech-recognition` (nhận diện giọng nói khi luyện nói).
-- Giọng Piper chưa có trong gói này.
+Gồm:
+- www/index.html: toàn bộ app.
+- native/PiperTtsPlugin.java: plugin giọng Piper (sherpa-onnx). Tải giọng khi bấm Tải trong app.
+- scripts/add-piper.js: gắn plugin Piper vào project Android lúc build.
+- scripts/manifest-queries.js: khai báo đọc giọng máy.
+- .github/workflows/build-apk.yml: workflow build APK.
+
+Lưu ý: APK sẽ lớn hơn vì có sẵn 2 giọng tiếng Anh (khoảng 40 MB).
